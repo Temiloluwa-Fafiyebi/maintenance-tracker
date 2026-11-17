@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance Tracker</title>
+  <meta name="description" content="Track plant equipment and maintenance work orders. A Node, Express and MongoDB project.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Maintenance Tracker</a>
+    <button id="logout" class="btn secondary" type="button" hidden>Sign out</button>
+  </header>
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+  <main>
+    <div id="boot" class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section id="login-view" aria-labelledby="login-h" hidden>
+      <h1 id="login-h">Sign in</h1>
+      <form id="login-form" class="panel">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p><button class="btn" type="submit">Sign in</button></p>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <p id="summary" class="summary"></p>
+
+      <section aria-labelledby="assets-h">
+        <h2 id="assets-h">Assets</h2>
+        <form id="asset-form" class="panel grid">
+          <div><label for="asset-name">Name</label><input id="asset-name" name="name" maxlength="100" required></div>
+          <div><label for="asset-tag">Tag</label><input id="asset-tag" name="tag" maxlength="30" required></div>
+          <div><label for="asset-location">Location</label><input id="asset-location" name="location" maxlength="100"></div>
+          <div>
+            <label for="asset-status">Status</label>
+            <select id="asset-status" name="status">
+              <option value="operational">Operational</option>
+              <option value="under_maintenance">Under maintenance</option>
+              <option value="out_of_service">Out of service</option>
+            </select>
+          </div>
+          <div class="wide"><button class="btn" type="submit">Add asset</button></div>
+        </form>
+        <div id="assets" class="list"></div>
+      </section>
+
+      <section aria-labelledby="wo-h">
+        <h2 id="wo-h">Work orders</h2>
+        <form id="wo-form" class="panel grid">
+          <div><label for="wo-asset">Asset</label><select id="wo-asset" name="asset" required></select></div>
+          <div><label for="wo-title">Title</label><input id="wo-title" name="title" maxlength="120" required></div>
+          <div><label for="wo-due">Due date</label><input id="wo-due" name="dueDate" type="date" required></div>
+          <div>
+            <label for="wo-priority">Priority</label>
+            <select id="wo-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="wide"><label for="wo-desc">Description</label><textarea id="wo-desc" name="description" maxlength="1000"></textarea></div>
+          <div class="wide"><button class="btn" type="submit">Add work order</button></div>
+        </form>
+
+        <div class="filters">
+          <div>
+            <label for="filter-status">Show</label>
+            <select id="filter-status">
+              <option value="">All work orders</option>
+              <option value="open">Open</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div class="check"><input id="filter-overdue" type="checkbox"><label for="filter-overdue">Overdue only</label></div>
+        </div>
+        <div id="orders" class="list"></div>
+      </section>
+
+      <section aria-labelledby="data-h">
+        <h2 id="data-h">Your data</h2>
+        <p class="prose">This permanently deletes every asset and work order stored in the database. It cannot be undone.</p>
+        <button id="delete-data" class="btn danger" type="button">Delete my data</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/terms">Terms of service</a>
+    <a href="/privacy">Privacy policy</a>
+    <a href="/accessibility">Accessibility</a>
+    <span>&copy; <span id="year"></span> Maintenance Tracker</span>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
