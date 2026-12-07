@@ -2,7 +2,7 @@
 
 A web app and REST API for tracking plant equipment and the maintenance work orders raised against it. Built as a portfolio project with Node.js, Express 5 and MongoDB.
 
-**Status:** MVP complete. Under development: user roles, pagination and email reminders.
+**Status:** MVP complete. Planned: user roles, pagination and email reminders.
 
 ## Features
 
@@ -33,7 +33,7 @@ A web app and REST API for tracking plant equipment and the maintenance work ord
 You need Node.js 20 or newer and a MongoDB database (a free MongoDB Atlas cluster works).
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Temiloluwa-Fafiyebi/maintenance-tracker.git
 cd maintenance-tracker
 npm install
 cp .env.example .env
@@ -128,4 +128,4 @@ This version has one administrator. It does not include multiple users, paginati
 
 ## Author
 
-Built by Temiloluwa Fafiyebi, Software Engineering student at Babcock University. GitHub: https://github.com/Temiloluwa-Fafiyebi
+Built by Temiloluwa Daniella Fafiyebi, Software Engineering student at Babcock University. GitHub: https://github.com/Temiloluwa-Fafiyebi
